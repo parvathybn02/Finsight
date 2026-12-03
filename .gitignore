@@ -1,0 +1,7 @@
+secret.key
+users.json
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc

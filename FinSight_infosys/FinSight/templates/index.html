@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ cfg.appName }} · Finance Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#3de0c0"/>
+      </linearGradient>
+    </defs>
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="9" rx="2"/><rect x="13.5" y="3.5" width="7" height="5" rx="2"/><rect x="13.5" y="11.5" width="7" height="9" rx="2"/><rect x="3.5" y="15.5" width="7" height="5" rx="2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" /></symbol>
+    <symbol id="i-seed" viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13c0-4.4-3-7-8-7 0 4.6 3 7 8 7Z"/><path d="M12 15c0-3.6 2.4-6 7-6 0 3.8-2.6 6-7 6Z"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7a1 1 0 0 1 .7.3l7.3 7.3a1 1 0 0 1 0 1.4l-7.7 7.7a1 1 0 0 1-1.4 0l-7.3-7.3a1 1 0 0 1-.3-.7Z"/><circle cx="8" cy="8" r="1.4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c.8-4 4-6 8-6s7.2 2 8 6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4 19.5h16"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+    <symbol id="logo" viewBox="0 0 56 56">
+      <rect width="56" height="56" rx="18" fill="url(#logoGrad)"/>
+      <path d="M12 38 L22 27 L30 33 L44 15" fill="none" stroke="#0b0f1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="44" cy="15" r="4.5" fill="#ffb547" stroke="#0b0f1a" stroke-width="2.5"/>
+    </symbol>
+  </svg>
+
+  <div id="app-config" data-config="{{ cfg|tojson|forceescape }}" hidden></div>
+  <noscript><p class="subtitle">Please enable JavaScript to use {{ cfg.appName }}.</p></noscript>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div id="app" class="app">
+    <aside id="brand" class="brand" aria-label="About this app">
+      <canvas id="brandCanvas" class="brand-canvas" aria-hidden="true"></canvas>
+      <div class="brand-content">
+        <div class="brand-top">
+          <svg class="logo" width="48" height="48" aria-hidden="true"><use href="#logo"/></svg>
+          <div class="brand-name">FinSight<small>Finance Management</small></div>
+        </div>
+        <div class="brand-main">
+          <p class="brand-headline">See where every rupee <span class="shimmer">is heading.</span></p>
+          <p class="brand-text">Budgets, spending trends and overspending alerts, all in one live view.</p>
+          <ul class="brand-features">
+            <li><span class="gem" aria-hidden="true"></span>Real-time budget tracking</li>
+            <li><span class="gem" aria-hidden="true"></span>Clear financial reports</li>
+            <li><span class="gem" aria-hidden="true"></span>Secure account protection</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+    <main id="stack" class="stack">
+
+      <section id="screen-landing" class="screen landing-screen" aria-labelledby="landingTitle">
+        <nav class="lp-nav">
+          <a class="lp-brand" href="#top" data-scroll aria-label="FinSight home"><svg width="34" height="34" aria-hidden="true"><use href="#logo"/></svg><span>FinSight</span></a>
+          <div class="lp-links"><a href="#lpFeatures" data-scroll>Features</a><a href="#lpSteps" data-scroll>How it works</a><a href="#lpCurrencies" data-scroll>Currencies</a></div>
+          <div class="lp-actions">
+            <button type="button" class="lp-login" id="landingSignIn">Sign in</button>
+            <button type="button" class="lp-pill" id="landingGetStarted">Get started</button>
+          </div>
+        </nav>
+
+        <header class="lp-hero" id="top">
+          <div class="lp-copy">
+            <span class="landing-kicker"><i></i> A CLEARER VIEW OF YOUR MONEY</span>
+            <h1 id="landingTitle">Give every<br><em>rupee a</em> <span>direction.</span></h1>
+            <p>FinSight keeps income, spending, budgets and savings goals in one calm place, so you can see where your month is heading before it ends.</p>
+            <div class="lp-cta">
+              <button type="button" class="lp-btn" id="landingStart">Create free account</button>
+              <button type="button" class="lp-ghost" id="landingLoginLink">I already have an account</button>
+            </div>
+            <ul class="lp-proof"><li>Budgets with early warnings</li><li>Savings goals you name</li><li>28 currencies</li></ul>
+          </div>
+          <div class="landing-stage" aria-label="Illustrative FinSight financial overview">
+            <div class="stage-glow"></div>
+            <div class="stage-ribbon ribbon-a"></div><div class="stage-ribbon ribbon-b"></div>
+            <div class="stage-core"><span class="core-mark">F</span><span class="core-caption">YOUR MONEY, IN MOTION</span></div>
+            <div class="stage-ticket ticket-balance"><small>MONTHLY OVERVIEW</small><span class="ticket-arrow">↗</span><strong>₹ 48,250</strong><em>Available balance</em><div class="ticket-sparkline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="stage-ticket ticket-budget"><small>BUDGET HEALTH</small><div class="ticket-budget-row"><b>72%</b><span>on track</span></div><div class="ticket-track"><i></i></div></div>
+            <div class="stage-ticket ticket-goal"><span class="ticket-star">✦</span><small>YOUR NEXT MILESTONE</small><strong>One step closer.</strong><em>Small habits. Real progress.</em></div>
+            <span class="stage-orb orb-one"></span><span class="stage-orb orb-two"></span><span class="stage-orb orb-three"></span>
+          </div>
+        </header>
+
+        <div class="lp-strip" id="lpCurrencies" aria-label="Supported currencies">
+          <div class="lp-strip-track" aria-hidden="true">
+            <span>₹ INR</span><span>$ USD</span><span>€ EUR</span><span>£ GBP</span><span>¥ JPY</span><span>A$ AUD</span><span>C$ CAD</span><span>S$ SGD</span><span>AED</span><span>CHF</span><span>₩ KRW</span><span>R$ BRL</span><span>RM MYR</span><span>฿ THB</span><span>৳ BDT</span><span>Rs LKR</span><span>SAR</span><span>QAR</span>
+            <span>₹ INR</span><span>$ USD</span><span>€ EUR</span><span>£ GBP</span><span>¥ JPY</span><span>A$ AUD</span><span>C$ CAD</span><span>S$ SGD</span><span>AED</span><span>CHF</span><span>₩ KRW</span><span>R$ BRL</span><span>RM MYR</span><span>฿ THB</span><span>৳ BDT</span><span>Rs LKR</span><span>SAR</span><span>QAR</span>
+          </div>
+          <p class="sr-only">Supports 28 currencies including INR, USD, EUR, GBP and JPY.</p>
+        </div>
+
+        <section class="lp-try" id="lpTry">
+          <div class="lp-try-copy"><h2>Try a month before you start one</h2><p>Drag the sliders to see how saving a little more changes what is left to use, and what a year adds up to.</p></div>
+          <div class="lp-demo" aria-label="Interactive example">
+            <div class="demo-top"><span class="demo-dot"></span><span class="demo-dot"></span><span class="demo-dot"></span><b>Try a month with ₹60,000 income</b></div>
+            <div class="demo-body">
+              <div class="demo-ribbon" aria-hidden="true"><i class="d-spent" id="dmSpent"></i><i class="d-saved" id="dmSaved"></i><i class="d-left" id="dmLeft"></i></div>
+              <div class="demo-legend">
+                <div class="d-spent"><small>Spent</small><b id="dmSpentTxt"></b></div>
+                <div class="d-saved"><small>Saved</small><b id="dmSavedTxt"></b></div>
+                <div class="d-left"><small>Left to use</small><b id="dmLeftTxt"></b></div>
+              </div>
+              <label class="demo-slide" for="dmSave"><span>I save <b id="dmSaveOut">20%</b> of my income</span><input id="dmSave" type="range" min="0" max="50" value="20"></label>
+              <label class="demo-slide" for="dmSpend"><span>I spend <b id="dmSpendOut">55%</b> of my income</span><input id="dmSpend" type="range" min="20" max="90" value="55"></label>
+              <p class="demo-result" id="dmResult"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="lp-features" id="lpFeatures">
+          <h2>Everything a month asks of you, in one place</h2>
+          <div class="lp-grid">
+            <article class="ft ft-wide ft-budget">
+              <h3>Budgets that speak up early</h3>
+              <p>Set a limit per category. You get a warning at the level you choose, before the month gets away.</p>
+              <div class="ft-bars"><div><span>Food</span><i></i></div><div><span>Travel</span><i></i></div><div><span>Shopping</span><i></i></div></div>
+            </article>
+            <article class="ft ft-goal">
+              <h3>Goals with a name</h3>
+              <p>Save for a laptop, a trip or an emergency fund and watch each one fill.</p>
+              <div class="ft-route"><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="ft ft-cat">
+              <h3>Your own categories</h3>
+              <p>Add Pets, Gifts or Subscriptions. Budgets and charts pick them up straight away.</p>
+              <div class="ft-chips"><span>Pets</span><span>Gifts</span><span>Subscriptions</span><span>+ Add</span></div>
+            </article>
+            <article class="ft ft-cur">
+              <h3>28 currencies, your number style</h3>
+              <p>Switch symbol and grouping, from 1,00,000 to 100,000, whenever you like.</p>
+            </article>
+            <article class="ft ft-cal">
+              <h3>A calendar of your days</h3>
+              <p>Tap any date to see exactly what came in and went out.</p>
+              <div class="ft-days"><i></i><i class="a"></i><i></i><i class="b"></i><i></i><i class="a"></i><i></i></div>
+            </article>
+            <article class="ft ft-priv">
+              <h3>Private when you need it</h3>
+              <p>Hide every amount with one tap, and export everything to CSV any time.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="lp-steps" id="lpSteps">
+          <h2>Up and running in three steps</h2>
+          <ol>
+            <li><b>Create your account</b><span>Name, email and a strong password. No cards, no bank links.</span></li>
+            <li><b>Add what you earn and spend</b><span>Log entries in a few taps, from any day on the calendar.</span></li>
+            <li><b>Watch the month take shape</b><span>Charts, budgets and goals update as you go.</span></li>
+          </ol>
+        </section>
+
+        <section class="lp-final">
+          <h2>See where your next month is heading</h2>
+          <button type="button" class="lp-btn" id="landingFooterStart">Start with FinSight</button>
+        </section>
+        <footer class="lp-footer"><span>FinSight © 2026</span><span>Make money make sense.</span></footer>
+      </section>
+      {% include 'login.html' %}
+      {% include 'signup.html' %}
+      {% include 'dashboard.html' %}
+    </main>
+  </div>
+
+  <div id="exitScreen" class="exit-screen" hidden>
+    <svg class="logo" width="56" height="56" aria-hidden="true"><use href="#logo"/></svg>
+    <h1 class="title">Application closed</h1>
+    <p class="subtitle">You can now close this browser tab.</p>
+    <button type="button" id="reopen" class="btn btn-primary">Open Again</button>
+  </div>
+  <script src="{{ url_for('static', filename='modules.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</body>
+</html>

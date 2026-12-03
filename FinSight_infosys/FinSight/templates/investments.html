@@ -1,0 +1,50 @@
+          <!-- ================= INVESTMENTS (Module 3) ================= -->
+          <div data-pane="investments" class="pane inv-pane" hidden>
+            <div class="inv-top">
+              <div class="seg" id="invTypeSeg" role="group" aria-label="Filter by investment type"></div>
+              <button type="button" class="btn btn-primary btn-sm" id="invAdd">+ Add investment</button>
+            </div>
+
+            <div class="kpis">
+              <div class="kpi kpi-budget"><span class="kpi-bar"></span><span class="field">Current value</span><span id="invValue" class="kpi-value"></span></div>
+              <div class="kpi kpi-spent"><span class="kpi-bar"></span><span class="field">Amount invested</span><span id="invInvested" class="kpi-value"></span></div>
+              <div class="kpi kpi-left"><span class="kpi-bar"></span><span class="field">Total return</span><span id="invGain" class="kpi-value"></span><small id="invGainPct" class="muted"></small></div>
+              <div class="kpi kpi-used"><span class="kpi-bar"></span><span class="field">Annualised return</span><span id="invXirr" class="kpi-value"></span><small class="muted">money-weighted (XIRR)</small></div>
+            </div>
+
+            <section class="card section">
+              <div class="sec-head"><h2 class="card-title">Your holdings</h2><span id="invCount" class="muted"></span></div>
+              <div id="invRows" class="inv-list"></div>
+              <p id="invEmpty" class="muted" hidden>No investments yet. Use <b>+ Add investment</b> to track a stock, mutual fund, ETF, bond or anything else you own.</p>
+              <p class="muted">Prices are entered by you (no live market feed). Use <b>Update price</b> whenever you check a value; each update builds the performance chart and risk estimate.</p>
+            </section>
+
+            <div id="invAnalytics">
+              <div class="grid2">
+                <section class="card section">
+                  <h2 class="card-title">Portfolio performance</h2>
+                  <div class="chart-wrap"><canvas id="invPerf" role="img" aria-label="Portfolio value compared with amount invested"></canvas></div>
+                  <div class="legend-inline"><span class="lg lg-in">Market value</span><span class="lg lg-ex">Amount invested</span></div>
+                  <p id="invPerfNote" class="muted"></p>
+                </section>
+                <section class="card section">
+                  <h2 class="card-title">Asset allocation</h2>
+                  <div class="donut-wrap"><canvas id="invDonut" role="img" aria-label="Asset allocation"></canvas></div>
+                  <ul id="invLegend" class="legend"></ul>
+                </section>
+              </div>
+
+              <section class="card section risk-card">
+                <h2 class="card-title">Risk &amp; diversification</h2>
+                <div class="risk-grid">
+                  <div class="score-row">
+                    <div id="riskRing" class="ring"><div class="ring-in"><b id="riskNum">–</b></div></div>
+                    <div><span class="card-title">Risk score</span><span id="riskLevel" class="pill">–</span><p class="muted">0 = very calm, 100 = very risky</p></div>
+                  </div>
+                  <div class="pulse-metrics" id="riskMetrics"></div>
+                  <div class="rec-list" id="invInsights"></div>
+                </div>
+                <p id="riskNote" class="muted"></p>
+              </section>
+            </div>
+          </div>

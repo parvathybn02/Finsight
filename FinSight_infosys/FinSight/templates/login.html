@@ -1,0 +1,35 @@
+      <section id="screen-login" class="screen" aria-labelledby="loginTitle">
+        <div class="head">
+          <h1 id="loginTitle" class="title">Welcome back to FinSight</h1>
+          <p class="subtitle">Sign in to see your budgets, reports and alerts</p>
+        </div>
+        <form id="loginForm" class="card card-login" novalidate>
+          <div class="login-role" role="group" aria-label="Sign in as">
+            <button type="button" class="role-choice selected" data-login-role="user"><span>◉</span><b>User</b><small>Personal finance space</small></button>
+            <button type="button" class="role-choice" data-login-role="admin"><span>⬡</span><b>Admin</b><small>Administration access</small></button>
+          </div>
+          <input type="hidden" id="loginRole" value="user">
+          <div class="group">
+            <label class="field" for="loginUser">Username</label>
+            <input id="loginUser" class="input" type="text" autocomplete="username" autocapitalize="none" spellcheck="false">
+          </div>
+          <div class="group">
+            <label class="field" for="loginPass">Password</label>
+            <div class="pw">
+              <input id="loginPass" class="input" type="password" autocomplete="current-password">
+              <button type="button" class="btn btn-link" data-toggle="loginPass" aria-label="Show password">SHOW</button>
+            </div>
+          </div>
+          <div class="opts">
+            <label class="check"><input id="loginKeep" type="checkbox"><span>Keep me signed in</span></label>
+            <span class="muted"><span class="dot-accent" aria-hidden="true">&#9679;</span>&nbsp;&nbsp;Protected session</span>
+          </div>
+          <button type="submit" class="btn btn-primary">Sign In</button>
+          <div class="row2">
+            <button type="button" class="btn btn-ghost" id="toSignup">Create Account</button>
+            <button type="button" class="btn btn-neutral" id="loginClear">Clear</button>
+          </div>
+        </form>
+        <button type="button" class="landing-text-btn back-landing" id="backToLanding">← Back to home</button>
+        <button type="button" class="btn btn-danger-ghost btn-exit" data-exit>Exit</button>
+      </section>

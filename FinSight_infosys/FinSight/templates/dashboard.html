@@ -1,0 +1,298 @@
+      <section id="screen-dashboard" class="screen screen-dash" aria-labelledby="dashTitle">
+        <aside class="rail" aria-label="Main navigation">
+          <div class="rail-brand">
+            <svg class="logo" width="40" height="40" aria-hidden="true"><use href="#logo"/></svg>
+            <p class="bar-title">{{ cfg.appName }}<small>Finance Management</small></p>
+          </div>
+          <nav class="rail-nav tabs" aria-label="Sections">
+            <button type="button" class="on" data-tab="overview"><svg viewBox="0 0 24 24"><use href="#i-grid"/></svg><span>Overview</span></button>
+            <button type="button" data-tab="transactions"><svg viewBox="0 0 24 24"><use href="#i-list"/></svg><span>Transactions</span></button>
+            <button type="button" data-tab="budgets"><svg viewBox="0 0 24 24"><use href="#i-target"/></svg><span>Budgets</span></button>
+            <button type="button" data-tab="savings"><svg viewBox="0 0 24 24"><use href="#i-seed"/></svg><span>Savings</span></button>
+            <button type="button" data-tab="investments"><svg viewBox="0 0 24 24"><use href="#i-trend"/></svg><span>Investments</span></button>
+            <button type="button" data-tab="planner"><svg viewBox="0 0 24 24"><use href="#i-flag"/></svg><span>Goal planner</span></button>
+            <button type="button" data-tab="profile"><svg viewBox="0 0 24 24"><use href="#i-user"/></svg><span>Profile</span></button>
+          </nav>
+          <div class="rail-add" role="group" aria-label="Quick add">
+            <p class="rail-label">Quick add</p>
+            <button type="button" class="qadd qadd-in" data-add="incomes"><i>+</i>Income</button>
+            <button type="button" class="qadd qadd-ex" data-add="expenses"><i>−</i>Expense</button>
+            <button type="button" class="qadd qadd-sv" data-add="savings"><i>◆</i>Savings</button>
+          </div>
+          <div class="spacer"></div>
+          <div class="rail-user">
+            <div id="avatar" class="avatar" aria-hidden="true"></div>
+            <div class="who"><span id="userName" class="user-name"></span><span id="userMail" class="muted"></span></div>
+          </div>
+          <span id="roleBadge" class="badge" hidden></span>
+          <div class="rail-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Logout</button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" data-exit>Exit</button>
+          </div>
+        </aside>
+
+        <div class="main">
+          <header class="topline">
+            <div class="topline-title">
+              <h1 id="dashTitle" class="title left" tabindex="-1"></h1>
+              <p id="dashInfo" class="subtitle left"></p>
+            </div>
+            <div class="topline-tools">
+              <div class="month-pick" data-pane="overview transactions budgets">
+                <button type="button" class="cal-nav" id="monthPrev" aria-label="Previous month">‹</button>
+                <input id="dashboardMonth" class="input month-picker" type="month" aria-label="Select month">
+                <button type="button" class="cal-nav" id="monthNext" aria-label="Next month">›</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="currentMonthBtn">This month</button>
+              </div>
+              <button type="button" class="icon-btn" id="privacyBtn" aria-pressed="false" aria-label="Hide amounts" title="Hide amounts"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg></button>
+              <button type="button" class="btn btn-ghost btn-sm report-btn" id="reportBtn">PDF report</button>
+              <button type="button" class="icon-btn bell" id="bellBtn" aria-label="Overspending alerts"><svg viewBox="0 0 24 24"><use href="#i-bell"/></svg><span id="bellCount" class="bell-count" hidden>0</span></button>
+            </div>
+          </header>
+
+          <div id="alerts" class="alerts" aria-live="polite" hidden data-pane="overview budgets"></div>
+
+          <!-- ================= OVERVIEW ================= -->
+          <div data-pane="overview" class="pane overview">
+            <section class="card ribbon-card">
+              <div class="ribbon-head">
+                <div>
+                  <h2 class="card-title">Where this month’s income went</h2>
+                  <p id="ribbonNote" class="muted"></p>
+                </div>
+                <div class="ribbon-total"><small>Income</small><b id="ribbonIncome"></b></div>
+              </div>
+              <div class="ribbon" id="ribbon" role="img" aria-label="Income split">
+                <i class="seg-spent"></i><i class="seg-saved"></i><i class="seg-left"></i>
+              </div>
+              <div class="ribbon-legend">
+                <div class="lg-spent"><span>Spent</span><b id="miEx"></b><small id="miExPct"></small></div>
+                <div class="lg-saved"><span>Saved</span><b id="miSv"></b><small id="miSvPct"></small></div>
+                <div class="lg-left"><span>Left to use</span><b id="miLeft"></b><small id="miLeftPct"></small></div>
+              </div>
+            </section>
+
+            <section class="card balance-card">
+              <p class="card-title">Total balance</p>
+              <p id="balTotal" class="hero-num"></p>
+              <p class="muted">plus <b id="balSaved"></b> set aside as savings</p>
+              <div class="score-row">
+                <div id="scoreRing" class="ring"><div class="ring-in"><b id="scoreNum">–</b></div></div>
+                <div><span class="card-title">Finance score</span><span id="scoreBadge" class="pill">No data yet</span><p id="scoreNote" class="muted"></p></div>
+              </div>
+            </section>
+
+            <section class="card flow-card">
+              <div class="sec-head"><h2 class="card-title">Income &amp; expenses</h2>
+                <div class="seg" id="flowTabs" role="group" aria-label="Chart range"><button type="button" data-range="week">Week</button><button type="button" class="on" data-range="month">Month</button><button type="button" data-range="all">All time</button></div></div>
+              <div class="flow-wrap"><canvas id="flow" role="img" aria-label="Income and expenses over time"></canvas></div>
+              <div class="legend-inline"><span class="lg lg-in">Income</span><span class="lg lg-ex">Expenses</span></div>
+            </section>
+
+            <section class="card mix-card">
+              <h2 class="card-title">Spending mix</h2>
+              <div class="donut-wrap"><canvas id="donut" role="img" aria-label="Spending mix"></canvas></div>
+              <ul id="donutLegend" class="legend"></ul>
+            </section>
+
+            <section class="card pulse-card">
+              <h2 class="card-title">Month pulse</h2>
+              <div class="pulse-metrics">
+                <div><small>Daily spend</small><b id="dailyAverage">—</b></div>
+                <div><small>Savings rate</small><b id="savingsRate">—</b></div>
+                <div><small>Cash flow</small><b id="cashFlow">—</b></div>
+              </div>
+              <div class="outlook">
+                <div><small>Projected month-end spend</small><strong id="forecastSpend">—</strong></div>
+                <p id="forecastNote" class="muted">Your projection appears once you add expenses.</p>
+              </div>
+            </section>
+
+            <section class="card watch-card">
+              <div class="sec-head"><h2 class="card-title">Budget watch</h2><button type="button" class="link-btn" data-goto="budgets">All budgets</button></div>
+              <div id="watchRows" class="rows"></div>
+              <p id="watchEmpty" class="muted" hidden>Set budgets to see which categories need attention.</p>
+            </section>
+
+            <section class="card goal-mini">
+              <div class="sec-head"><h2 class="card-title">Savings this month</h2><button type="button" class="link-btn" data-goto="savings">Open goals</button></div>
+              <p id="gmAmt" class="big-num"></p>
+              <p id="gmTxt" class="muted"></p>
+              <div class="track"><i id="gmFill"></i></div>
+            </section>
+
+            <section class="card recent-card">
+              <div class="sec-head"><h2 class="card-title">Recent activity</h2><button type="button" class="link-btn" data-goto="transactions">See all</button></div>
+              <div id="recentRows" class="rows"></div>
+              <p id="recentEmpty" class="muted">No activity yet. Use Quick add to record your first entry.</p>
+            </section>
+
+            <section class="card src-card">
+              <h2 class="card-title">Income streams</h2>
+              <div id="srcRows" class="rows"></div>
+              <p id="srcEmpty" class="muted">No income logged for this month.</p>
+            </section>
+
+            <section class="card dow-card">
+              <h2 class="card-title">Spending by weekday</h2>
+              <div id="dowRows" class="rows"></div>
+            </section>
+          </div>
+
+          <!-- ================= TRANSACTIONS ================= -->
+          <div data-pane="transactions" class="pane txn-pane" hidden>
+            <div class="stackcol">
+              <section class="card cal-card">
+                <div class="sec-head"><button type="button" class="cal-nav" id="calPrev" aria-label="Previous month">‹</button><h2 id="calTitle" class="card-title"></h2><button type="button" class="cal-nav" id="calNext" aria-label="Next month">›</button></div>
+                <div id="calGrid" class="cal"></div>
+                <div class="cal-key"><span class="k-in">Income</span><span class="k-ex">Spent or saved</span><span class="k-today">Today</span></div>
+              </section>
+              <section class="card day-card">
+                <div class="sec-head"><h2 id="dayTitle" class="card-title"></h2><span id="dayCount" class="muted"></span></div>
+                <div id="dayList" class="rows"></div>
+              </section>
+            </div>
+            <section class="card ledger-card">
+              <div class="sec-head"><h2 class="card-title">All entries</h2><span id="ledgerCount" class="muted"></span></div>
+              <div class="ledger-filters">
+                <input id="ledgerSearch" class="input" type="search" placeholder="Search notes or categories" aria-label="Search entries">
+                <select id="ledgerType" class="input" aria-label="Entry type"><option value="all">All types</option><option value="expenses">Expenses</option><option value="incomes">Income</option><option value="savings">Savings</option></select>
+                <select id="ledgerScope" class="input" aria-label="Period"><option value="month">This month</option><option value="all">All time</option></select>
+              </div>
+              <div id="ledgerRows" class="rows ledger-rows"></div>
+              <p id="ledgerEmpty" class="muted" hidden>No entries match. Change the filters or add one with Quick add.</p>
+            </section>
+          </div>
+
+          <!-- ================= BUDGETS ================= -->
+          <div data-pane="budgets" class="pane" hidden>
+            <div class="budget-top">
+              <div class="seg" id="viewSeg" role="group" aria-label="Budget period"><button type="button" class="on" data-view="monthly">Monthly</button><button type="button" data-view="yearly">Yearly</button></div>
+            </div>
+            <div class="kpis">
+              <div class="kpi kpi-budget"><span class="kpi-bar"></span><span class="field">Total budget</span><span id="kpiBudget" class="kpi-value"></span></div>
+              <div class="kpi kpi-spent"><span class="kpi-bar"></span><span class="field">Total spent</span><span id="kpiSpent" class="kpi-value"></span></div>
+              <div class="kpi kpi-left"><span class="kpi-bar"></span><span class="field">Remaining</span><span id="kpiLeft" class="kpi-value"></span></div>
+              <div class="kpi kpi-used"><span class="kpi-bar"></span><span class="field">Budget used</span><span id="kpiUsed" class="kpi-value"></span></div>
+            </div>
+            <div class="grid2">
+              <section class="card section"><h2 class="card-title" id="budgetActualTitle">Budget vs actual</h2><div id="budgetRows" class="rows"></div></section>
+              <div class="stackcol">
+                <section class="card section">
+                  <h2 class="card-title">Budget planning</h2>
+                  <div class="toolbar"><label class="field" for="budgetPeriod">Budget period</label><select id="budgetPeriod" class="input"><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></div>
+                  <div id="budgetEditor" class="budget-editor"></div>
+                  <form id="budgetCatForm" class="inline-cat" novalidate>
+                    <input id="budgetCatName" class="input" maxlength="24" autocomplete="off" placeholder="New category name" aria-label="New category name">
+                    <button type="submit" class="btn btn-ghost">+ Add category</button>
+                  </form>
+                  <button id="saveBudgets" type="button" class="btn btn-primary">Save budgets</button>
+                  <p id="budgetFeedback" class="muted" aria-live="polite"></p>
+                </section>
+                <section class="card section"><h2 class="card-title">Spending trends</h2><p class="muted">Monthly expenses over the last six months</p><div id="trendRows" class="trend-rows"></div></section>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= SAVINGS ================= -->
+          <div data-pane="savings" class="pane" hidden>
+            <section class="card route-card">
+              <div class="route-head">
+                <div>
+                  <h2 class="card-title">Monthly savings goal</h2>
+                  <p id="svGoalTxt" class="muted"></p>
+                </div>
+                <div class="route-pct"><b id="goalPercent">0%</b><small>of this month’s goal</small></div>
+              </div>
+              <div class="route-sum"><div><small>Saved this month</small><p id="svAmt" class="big-num"></p></div><div><small>Goal for the month</small><p id="svGoalAmt" class="big-num dim"></p></div></div>
+              <div class="milestone-map" id="milestoneMap">
+                <div class="milestone-rail"><i id="svFill"></i></div>
+                <span class="milestone-node node-0"><i></i><small>Start</small></span>
+                <span class="milestone-node node-25"><i></i><small>25%</small></span>
+                <span class="milestone-node node-50"><i></i><small>Halfway</small></span>
+                <span class="milestone-node node-75"><i></i><small>75%</small></span>
+                <span class="milestone-node node-100"><i></i><small>Goal</small></span>
+              </div>
+              <p id="svNote" class="muted"></p>
+              <div class="goal-set">
+                <label class="field" for="goalPct">Save <b id="pctOut">20%</b> of monthly income</label>
+                <input id="goalPct" class="range" type="range" min="0" max="90" step="1">
+                <button type="button" class="btn btn-primary btn-sm" id="saveGoalPct">Save goal</button>
+                <span id="goalFeedback" class="muted" aria-live="polite"></span>
+              </div>
+              <p id="goalIncomeNote" class="muted"></p>
+            </section>
+
+            <section class="card section goals-moved">
+              <div class="sec-head"><h2 class="card-title">Things I’m saving for</h2><button type="button" class="btn btn-primary btn-sm" data-goto="planner">Open goal planner</button></div>
+              <p class="muted">Named goals now live in the Goal planner, with short- and long-term views, progress tracking, savings recommendations and future projections.</p>
+            </section>
+
+            <section class="card section">
+              <div class="sec-head"><h2 class="card-title">Savings history</h2><button type="button" class="btn btn-ghost btn-sm" data-add="savings">+ Savings</button></div>
+              <div id="svHistory" class="rows"></div>
+              <p id="svHistoryEmpty" class="muted">Nothing saved yet.</p>
+            </section>
+          </div>
+
+          {% include 'investments.html' %}
+          {% include 'planner.html' %}
+
+          <!-- ================= PROFILE ================= -->
+          <div data-pane="profile" class="pane profile-pane" hidden>
+            <aside class="card pcard">
+              <div id="pcAvatar" class="avatar avatar-lg"></div>
+              <p id="pcName" class="pc-name"></p><p id="pcMail" class="muted"></p>
+              <div class="mini2"><div><span class="field">Age</span><b id="pcAge">–</b></div><div><span class="field">Currency</span><b id="pcCur">–</b></div></div>
+              <p class="field">Monthly savings target</p><p id="pcTarget" class="goal-num"></p>
+              <button type="button" class="link-btn" data-goto="savings">Change savings goal</button>
+            </aside>
+            <div class="stackcol">
+              <section class="card section">
+                <h2 class="card-title">Profile &amp; financial details</h2>
+                <form id="profileForm" class="profile-form">
+                  <label class="field" for="profileName">Full name</label><input id="profileName" class="input" required>
+                  <label class="field" for="profileEmail">Email</label><input id="profileEmail" class="input" type="email" required>
+                  <label class="field" for="profileDob">Date of birth</label><input id="profileDob" class="input" type="date">
+                  <label class="field" for="profileAge">Age</label><input id="profileAge" class="input" readonly placeholder="Set your date of birth">
+                  <label class="field" for="profilePhone">Phone number</label><input id="profilePhone" class="input" inputmode="tel" maxlength="20" placeholder="+91 98765 43210">
+                  <label class="field" for="profileCurrency">Currency</label><select id="profileCurrency" class="input"></select>
+                  <label class="field" for="profileIncome">Monthly income</label><input id="profileIncome" class="input" type="number" min="0" step="0.01">
+                  <label class="field" for="profileDaily">Daily income</label><input id="profileDaily" class="input" readonly>
+                  <label class="field" for="incomeSources">Income sources (comma separated)</label><input id="incomeSources" class="input" placeholder="Salary, Freelance, Business">
+                  <label class="field" for="financialPrefs">Financial notes</label><textarea id="financialPrefs" class="input" rows="2" maxlength="500" placeholder="e.g. Build a 6-month emergency fund"></textarea>
+                  <button type="submit" class="btn btn-primary">Save profile</button><span id="profileFeedback" class="muted" aria-live="polite"></span>
+                </form>
+                <p class="muted">Changing currency changes the symbol and number style; amounts are not converted.</p>
+              </section>
+
+              <section class="card section">
+                <h2 class="card-title">Preferences</h2>
+                <div class="prefs">
+                  <div class="pref"><div><b>Colour theme</b><span class="muted">Accent colour across the app</span></div>
+                    <div class="swatches" id="accentSwatches" role="radiogroup" aria-label="Colour theme"></div></div>
+                  <div class="pref"><div><b>Alert me at</b><span class="muted">Warn when a budget reaches this share</span></div>
+                    <div class="pref-range"><input id="prefAlert" class="range" type="range" min="50" max="100" step="5"><output id="prefAlertOut">85%</output></div></div>
+                  <div class="pref"><div><b>Week starts on</b><span class="muted">Used by the calendar</span></div>
+                    <div class="seg" id="prefWeek" role="group" aria-label="Week starts on"><button type="button" data-v="0">Sunday</button><button type="button" data-v="1">Monday</button></div></div>
+                  <div class="pref"><div><b>Number style</b><span class="muted">Digit grouping, e.g. 1,00,000 or 100,000</span></div>
+                    <select id="prefGrouping" class="input pref-select" aria-label="Number style"><option value="auto">Match currency</option><option value="indian">Lakh / crore (1,00,000)</option><option value="intl">International (100,000)</option></select></div>
+                  <div class="pref"><div><b>Hide amounts</b><span class="muted">Mask every figure, handy in public</span></div>
+                    <button type="button" class="switch" id="prefPrivacy" role="switch" aria-checked="false" aria-label="Hide amounts"><i></i></button></div>
+                </div>
+              </section>
+
+              <section class="card section">
+                <h2 class="card-title">Account security</h2>
+                <form id="pwForm" class="profile-form">
+                  <label class="field" for="pwOld">Current password</label><input id="pwOld" class="input" type="password" autocomplete="current-password">
+                  <label class="field" for="pwNew">New password</label><input id="pwNew" class="input" type="password" autocomplete="new-password" placeholder="8+ chars, upper, lower, number, symbol">
+                  <button type="submit" class="btn btn-primary">Change password</button><span id="pwFeedback" class="muted" aria-live="polite"></span>
+                </form>
+                <p class="muted">Passwords are salted and hashed (PBKDF2). Five failed sign-ins lock the account for 5 minutes.</p>
+              </section>
+              <section id="adminCard" class="card section" hidden><h2 class="card-title">Administration · Registered users</h2><div id="adminRows" class="rows"></div></section>
+            </div>
+          </div>
+        </div>
+      </section>

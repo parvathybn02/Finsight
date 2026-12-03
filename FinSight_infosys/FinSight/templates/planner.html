@@ -1,0 +1,49 @@
+          <!-- ================= GOAL PLANNER (Module 4) ================= -->
+          <div data-pane="planner" class="pane plan-pane" hidden>
+            <div class="kpis">
+              <div class="kpi kpi-budget"><span class="kpi-bar"></span><span class="field">Active goals</span><span id="plActive" class="kpi-value"></span><small id="plActiveNote" class="muted"></small></div>
+              <div class="kpi kpi-spent"><span class="kpi-bar"></span><span class="field">Total target</span><span id="plTarget" class="kpi-value"></span></div>
+              <div class="kpi kpi-left"><span class="kpi-bar"></span><span class="field">Saved so far</span><span id="plSaved" class="kpi-value"></span></div>
+              <div class="kpi kpi-used"><span class="kpi-bar"></span><span class="field">Needed per month</span><span id="plNeed" class="kpi-value"></span></div>
+            </div>
+
+            <section class="card section">
+              <div class="sec-head">
+                <h2 class="card-title">My goals</h2>
+                <div class="toolbar">
+                  <div class="seg" id="plTerm" role="group" aria-label="Goal term"><button type="button" class="on" data-term="all">All</button><button type="button" data-term="short">Short-term</button><button type="button" data-term="long">Long-term</button></div>
+                  <button type="button" class="btn btn-primary btn-sm" id="plAdd">+ New goal</button>
+                </div>
+              </div>
+              <div id="plGoals" class="goal-groups"></div>
+              <p id="plEmpty" class="muted" hidden>No goals yet. Name something you want, set a target and a date, and FinSight will work out what to save each month.</p>
+            </section>
+
+            <div class="grid2">
+              <section class="card section">
+                <h2 class="card-title">Savings recommendations</h2>
+                <div id="plRecs" class="rec-list"></div>
+              </section>
+              <section class="card section">
+                <h2 class="card-title">Your typical month</h2>
+                <div id="plCap" class="pulse-metrics"></div>
+                <p id="plCapNote" class="muted"></p>
+              </section>
+            </div>
+
+            <section class="card section proj-card">
+              <div class="sec-head"><h2 class="card-title">Future financial projection</h2><button type="button" class="link-btn" id="plReset">Reset assumptions</button></div>
+              <p id="plProjIntro" class="muted"></p>
+              <form id="plProjForm" class="proj-controls" novalidate>
+                <label class="field" for="plYears">Look ahead<select id="plYears" class="input"><option value="5">5 years</option><option value="10">10 years</option><option value="15">15 years</option><option value="20">20 years</option><option value="30">30 years</option><option value="40">40 years</option></select></label>
+                <label class="field" for="plReturn">Expected yearly return <b id="plReturnOut">8%</b><input id="plReturn" class="range" type="range" min="0" max="15" step="0.5" value="8"></label>
+                <label class="field" for="plGrowth">Yearly rise in monthly saving <b id="plGrowthOut">4%</b><input id="plGrowth" class="range" type="range" min="0" max="12" step="0.5" value="4"></label>
+                <label class="field" for="plMonthly">Monthly saving<input id="plMonthly" class="input" type="number" min="0" step="100" placeholder="Auto"></label>
+              </form>
+              <div class="chart-wrap tall"><canvas id="plChart" role="img" aria-label="Projected savings and investments over time"></canvas></div>
+              <div class="legend-inline"><span class="lg lg-in">Expected</span><span class="lg lg-sv">Cautious / optimistic range</span><span class="lg lg-ex">Money you put in</span></div>
+              <div class="proj-tiles" id="plTiles"></div>
+              <details class="proj-details"><summary>Year-by-year table</summary><div class="proj-table-wrap"><table class="proj-table" id="plTable"></table></div></details>
+              <p class="muted">An estimate, not a promise or financial advice. It compounds monthly, raises your monthly saving once a year, and starts from your logged savings plus your investments. The range moves the return 3 points down and up. Goal funds are treated as part of your savings, not extra money.</p>
+            </section>
+          </div>

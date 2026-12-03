@@ -1,0 +1,40 @@
+      <section id="screen-signup" class="screen" aria-labelledby="signupTitle">
+        <div class="head">
+          <h1 id="signupTitle" class="title">Create Account</h1>
+          <p class="subtitle">Set up your FinSight account in under a minute</p>
+        </div>
+        <form id="signupForm" class="card card-signup" novalidate>
+          <div class="group">
+            <label class="field" for="suName">Full Name</label>
+            <input id="suName" class="input" type="text" autocomplete="name">
+          </div>
+          <div class="group">
+            <label class="field" for="suEmail">Email ID</label>
+            <input id="suEmail" class="input" type="email" autocomplete="email" autocapitalize="none" spellcheck="false">
+          </div>
+          <div class="group">
+            <label class="field" for="suUser">Username</label>
+            <input id="suUser" class="input" type="text" autocomplete="username" autocapitalize="none" spellcheck="false">
+          </div>
+          <div class="group">
+            <label class="field" for="suPass">Create Password</label>
+            <div class="pw">
+              <input id="suPass" class="input" type="password" autocomplete="new-password">
+              <button type="button" class="btn btn-link" data-toggle="suPass" aria-label="Show password">SHOW</button>
+            </div>
+          </div>
+          <div class="rules">
+            <p class="rules-head">Your password must include:</p>
+            <ul id="rulesList" class="rules-grid"></ul>
+          </div>
+          <div class="group">
+            <label class="field" for="suConfirm">Confirm Password</label>
+            <div class="pw">
+              <input id="suConfirm" class="input" type="password" autocomplete="new-password">
+              <button type="button" class="btn btn-link" data-toggle="suConfirm" aria-label="Show password">SHOW</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Register</button>
+          <button type="button" class="btn btn-ghost btn-back" id="toLogin">Back to Login</button>
+        </form>
+      </section>
