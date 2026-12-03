@@ -7,11 +7,11 @@ ASSET_TYPES = ["Stocks", "Mutual Funds", "ETFs", "Bonds", "Other"]
 ASSET_COLOURS = {"Stocks": "#8b7bff", "Mutual Funds": "#34d3a8", "ETFs": "#38bdf8",
                  "Bonds": "#ffb23e", "Other": "#94a3b8"}
 
-# Typical annual volatility, used when a holding has too little price history.
+
 EST_VOL = {"Stocks": 0.22, "Mutual Funds": 0.14, "ETFs": 0.16, "Bonds": 0.05, "Other": 0.18}
-CORRELATION = 0.5        # assumed correlation between any two different holdings
-MIN_RETURNS = 5          # price moves needed before history is trusted fully
-STALE_DAYS = 30          # warn when a price has not been updated this long
+CORRELATION = 0.5        
+MIN_RETURNS = 5          
+STALE_DAYS = 30          
 MAX_HOLDINGS = 100
 MAX_HISTORY = 400
 MAX_TIMELINE = 48
@@ -20,7 +20,6 @@ NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 .,&'()/\-]{0,39}$")
 SYMBOL_RE = re.compile(r"^[A-Za-z0-9.\-:&]{0,15}$")
 
 
-# --------------------------------------------------------------- validation
 def _number(value, high):
     try:
         v = float(str(value).strip())
@@ -115,7 +114,6 @@ def record_price(holding, price, when):
     return None
 
 
-# ------------------------------------------------------------------- maths
 def _d(text):
     return datetime.strptime(text, "%Y-%m-%d").date()
 
