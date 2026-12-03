@@ -260,7 +260,7 @@ def portfolio_summary(raw_holdings, today=None):
     rows.sort(key=lambda r: -r["value"])
     out["holdings"] = rows
 
-    # allocation by asset type
+   
     by_type = {}
     for r in rows:
         by_type[r["type"]] = by_type.get(r["type"], 0.0) + r["value"]
