@@ -1,19 +1,3 @@
-"""Module 3 - Investment portfolio tracking.
-
-Pure calculation / validation code (no Flask here) so it is easy to test.
-
-A holding is stored inside the user record (users.json) under "investments":
-
-    {"id": "a1b2c3d4", "type": "Stocks", "name": "Infosys", "symbol": "INFY",
-     "quantity": 10, "buy_price": 1500.0, "buy_date": "2026-01-15",
-     "current_price": 1620.0, "note": "",
-     "history": [{"date": "2026-01-15", "price": 1500.0, "buy": true},
-                 {"date": "2026-06-01", "price": 1620.0}]}
-
-Prices are entered by the user (no live market feed is used), so every
-price update is kept in "history". That history drives the performance
-chart and the volatility estimate.
-"""
 import math
 import re
 import secrets
